@@ -59,7 +59,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^2.21.2",
     "@babel/types": "^7.24.7",
-    "@types/node": "^20.14.9",
+    "@types/node": "^25.5.0",
     "bumpp": "^9.4.1",
     "eslint": "^9.6.0",
     "esno": "^4.7.0",
