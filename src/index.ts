@@ -1,7 +1,9 @@
-import { expandVariantGroup, isStaticShortcut, isString } from '@unocss/core'
 import type { ShortcutValue, SourceCodeTransformer, UnoGenerator } from '@unocss/core'
 import type MagicString from 'magic-string'
+import { expandVariantGroup, isStaticShortcut, isString } from '@unocss/core'
 
+const WHITESPACES_RE = /\s+/g
+const REGEX_METACHARS_RE = /[.*+?^${}()|[\]\\]/g
 export interface KeepOption {
   /**
    * keep prefix for your alias.
@@ -106,7 +108,7 @@ export async function expandShortcut(
   }
 
   if (isString(result))
-    result = expandVariantGroup(result.trim()).split(/\s+/g)
+    result = expandVariantGroup(result.trim()).split(WHITESPACES_RE)
 
   if (!result)
     return
@@ -121,5 +123,5 @@ export async function expandShortcut(
 }
 
 function escapeRegExp(str: string): string {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return str.replace(REGEX_METACHARS_RE, '\\$&')
 }

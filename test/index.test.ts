@@ -1,8 +1,9 @@
 import type { UnoGenerator } from '@unocss/core'
+import type { KeepOption } from '../src'
 import { createGenerator } from '@unocss/core'
-import { describe, expect, it } from 'vitest'
 import MagicString from 'magic-string'
-import { type KeepOption, expandShortcut, transformAlias } from '../src'
+import { describe, expect, it } from 'vitest'
+import { expandShortcut, transformAlias } from '../src'
 
 const uno = createGenerator({
   shortcuts: [
